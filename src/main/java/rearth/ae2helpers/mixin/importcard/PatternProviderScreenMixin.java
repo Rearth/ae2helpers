@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import rearth.ae2helpers.ae2helpers;
 import rearth.ae2helpers.util.IPatternProviderUpgradeHost;
+import rearth.ae2helpers.util.ProviderUpgradeColumn;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,13 +41,16 @@ public abstract class PatternProviderScreenMixin extends AEBaseScreen<PatternPro
 //          this::ae2helpers$getCompatibleUpgrades
 //        ));
         
+        // the slot sits in the other mod's upgrade column then, see PatternProviderMenuMixin
+        if (ProviderUpgradeColumn.addedByOtherMod()) return;
+        
         var existingStyle = style.getWidget("upgrades");
         
         // inject new style, similar to existing upgrades. Moved lower if appflux is there to avoid overlaps
         if (style instanceof ScreenStyleAccessor accessor) {
             
             WidgetStyle upgradeStyle = existingStyle;
-            if (ModList.get().isLoaded("appflux") || ModList.get().isLoaded("mesoulcard")) {
+            if (ModList.get().isLoaded("mesoulcard")) {
                 upgradeStyle = new WidgetStyle();
                 upgradeStyle.setLeft(existingStyle.getLeft());
                 upgradeStyle.setRight(existingStyle.getRight());

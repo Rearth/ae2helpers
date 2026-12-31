@@ -34,6 +34,11 @@ public abstract class PatternProviderMenuMixin extends AEBaseMenu {
       at = @At("TAIL")
     )
     private void ae2extras$initUpgrades(MenuType<?> menuType, int id, Inventory playerInventory, PatternProviderLogicHost host, CallbackInfo ci) {
+        // neither of these pushes into a neighbour, so the card could do nothing there
+        var logicName = this.logic.getClass().getName();
+        if (logicName.equals("cn.dancingsnow.neoecoae.blocks.entity.LargeWorkstationPatternProvider")
+              || logicName.equals("jp.main.taikun.insaneae.quantum.QuantumCpuLogic")) return;
+        
         if (this.logic instanceof IPatternProviderUpgradeHost upgradeHost) {
             
             ae2helpers$createUpgradeSlots(upgradeHost.ae2helpers$getUpgradeInventory());

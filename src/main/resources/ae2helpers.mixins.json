@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "crafter.CraftingHelperMixin",
+    "importcard.InsaneAePatternProviderMixin",
     "importcard.PatternProviderImportMixin",
     "importcard.PatternProviderMenuMixin",
     "importcard.ScreenStyleAccessor"

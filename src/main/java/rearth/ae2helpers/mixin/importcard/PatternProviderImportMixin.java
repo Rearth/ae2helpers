@@ -65,20 +65,25 @@ public abstract class PatternProviderImportMixin implements IPatternProviderUpgr
     @Inject(method = "pushPattern", at = @At("RETURN"))
     private void ae2helpers$onPushPattern(IPatternDetails patternDetails, KeyCounter[] inputHolder, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue()) {
-            if (!ae2helpers$hasImportCard()) return;
-            
-            for (var output : patternDetails.getOutputs()) {
-                if (output != null) {
-                    ae2helpers$expectedResults.merge(output.what(), output.amount(), Long::sum);
-                }
-            }
-            
-            ae2helpers$currentCycleDelay = 1;
-            ae2helpers$cyclesSinceLastCheck = 0;
-            this.saveChanges();
-            
-            this.mainNode.ifPresent((grid, node) -> grid.getTickManager().alertDevice(node));
+            ae2helpers$expectResults(patternDetails, 1);
         }
+    }
+    
+    @Override
+    public void ae2helpers$expectResults(IPatternDetails patternDetails, long crafts) {
+        if (crafts <= 0 || !ae2helpers$hasImportCard()) return;
+        
+        for (var output : patternDetails.getOutputs()) {
+            if (output != null) {
+                ae2helpers$expectedResults.merge(output.what(), output.amount() * crafts, Long::sum);
+            }
+        }
+        
+        ae2helpers$currentCycleDelay = 1;
+        ae2helpers$cyclesSinceLastCheck = 0;
+        this.saveChanges();
+        
+        this.mainNode.ifPresent((grid, node) -> grid.getTickManager().alertDevice(node));
     }
     
     @Unique

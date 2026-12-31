@@ -8,11 +8,12 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.WidgetStyle;
 import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.localization.GuiText;
+import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.PatternProviderMenu;
 import appeng.parts.crafting.PatternProviderPart;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.fml.ModList;
+import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,17 +41,22 @@ public abstract class PatternProviderScreenMixin extends AEBaseScreen<PatternPro
 //          this::ae2helpers$getCompatibleUpgrades
 //        ));
         
+        // no card slot on this provider, see PatternProviderMenuMixin
+        if (menu.getSlots(ae2helpers.IMPORT_UPGRADE).isEmpty()) return;
+        
         var existingStyle = style.getWidget("upgrades");
         
-        // inject new style, similar to existing upgrades. Moved lower if appflux is there to avoid overlaps
+        // inject new style, similar to existing upgrades. Moved below the upgrade slots other mods add, however many there are
         if (style instanceof ScreenStyleAccessor accessor) {
             
             WidgetStyle upgradeStyle = existingStyle;
-            if (ModList.get().isLoaded("appflux") || ModList.get().isLoaded("mesoulcard")) {
+            var otherSlots = (int) menu.getSlots(SlotSemantics.UPGRADE).stream().filter(Slot::isActive).count();
+            if (otherSlots > 0) {
                 upgradeStyle = new WidgetStyle();
                 upgradeStyle.setLeft(existingStyle.getLeft());
                 upgradeStyle.setRight(existingStyle.getRight());
-                upgradeStyle.setTop(existingStyle.getTop() + existingStyle.getHeight() + 32);
+                // AE2's upgrade panel is 18 per slot, 8 rows at most, plus a border; then a 4 pixel gap
+                upgradeStyle.setTop(existingStyle.getTop() + Math.min(otherSlots, 8) * 18 + 14);
                 upgradeStyle.setHeight(existingStyle.getHeight());
                 upgradeStyle.setWidth(existingStyle.getWidth());
                 upgradeStyle.setHideEdge(existingStyle.isHideEdge());

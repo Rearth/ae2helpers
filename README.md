@@ -42,3 +42,13 @@ An optional client smoke test opens the card screens with background blur enable
 It runs in `run-clienttest/` and exits automatically after rendering both hand variants. The title-screen test uses default settings because item component registries are bound only after joining a world. Test sources in `src/clienttest/` are excluded from normal builds.
 
 Local dependency source checkouts in `source_ref/` are ignored and are not build dependencies. JEI and Jade are included as development runtime dependencies for in-game testing. Their versions are configured in `gradle.properties`; neither is required by the published mod.
+
+## Publishing
+
+`publishMods` uses the release jar and `CHANGELOG.md` for Modrinth, CurseForge, and GitHub Releases. Preview the release locally without uploading it.
+
+```powershell
+.\gradlew.bat publishMods '-PpublishDryRun=true'
+```
+
+For a live release, push the release commit to the `26.1.2` branch, set `MODRINTH_API_KEY`, `CURSEFORGE_API_KEY`, and `GITHUB_TOKEN` in your environment, then run `.\gradlew.bat publishMods`. Run release tasks without `-PgameTests` or `-PclientTests`.

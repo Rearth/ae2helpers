@@ -3,6 +3,7 @@ plugins {
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
+    id 'me.modmuss50.mod-publish-plugin' version '2.2.1'
 }
 
 version = mod_version
@@ -119,6 +120,40 @@ publishing {
         maven {
             url = layout.projectDirectory.dir('repo')
         }
+    }
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = file("./CHANGELOG.MD").getText()
+    displayName = "${mod_name} ${project.version}"
+    type = STABLE
+    modLoaders.add('neoforge')
+
+    github {
+        accessToken = providers.environmentVariable('GITHUB_TOKEN')
+        repository = 'Rearth/ae2helpers'
+        commitish = '26.1.2'
+        tagName = "v${project.version}"
+    }
+
+    modrinth {
+        accessToken = providers.environmentVariable('MODRINTH_API_KEY')
+        projectId = 'NkrWGiBU'
+        environment = CLIENT_AND_SERVER
+        minecraftVersions.add(minecraft_version)
+        requires('ae2')
+    }
+
+    curseforge {
+        accessToken = providers.environmentVariable('CURSEFORGE_API_KEY')
+        projectId = '1450496'
+        projectSlug = 'ae2helpers'
+        minecraftVersions.add(minecraft_version)
+        javaVersions.add(JavaVersion.VERSION_25)
+        client = true
+        server = true
+        requires('applied-energistics-2')
     }
 }
 

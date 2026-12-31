@@ -18,7 +18,6 @@
   "client": [
     "crafter.AEBaseScreenAccessor",
     "crafter.MEStorageScreenMixin",
-    "importcard.PatternProviderScreenMixin",
-    "importcard.UpgradesPanelMixin"
+    "importcard.PatternProviderScreenMixin"
   ]
 }

@@ -13,6 +13,11 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 repositories {
     mavenCentral()
     maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeModule 'maven.modrinth', 'ae2' }
+    }
+    maven {
         name = 'JEI'
         url = 'https://maven.blamejared.com/'
         content { includeGroup 'mezz.jei' }
@@ -78,7 +83,8 @@ configurations {
 }
 
 dependencies {
-    implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+    implementation "maven.modrinth:ae2:${ae2_version}"
+    localRuntime "org.appliedenergistics:guideme:${guideme_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
     localRuntime "curse.maven:jade-324717:${jade_file_id}"
 }
@@ -88,7 +94,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
             loader_version_range   : loader_version_range,
-            ae2_version            : ae2_version,
+            ae2_version_range      : ae2_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,

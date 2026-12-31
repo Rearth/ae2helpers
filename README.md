@@ -1,6 +1,6 @@
 # AE2 Helpers
 
-An Applied Energistics 2 addon for Minecraft **26.1.2**, NeoForge **26.1.2.126 or newer**, and Java **25**. This build targets AE2 **26.1.13-beta** on both client and server.
+An Applied Energistics 2 addon for Minecraft **26.1.2**, NeoForge **26.1.2.126 or newer**, and Java **25**. Install AE2 **26.1.13-beta or later in the 26.1 series** and its required GuideME version on both client and server. This build targets AE2 **26.1.16-beta**, which requires GuideME **26.1.17-beta or newer**.
 
 ## Features
 
